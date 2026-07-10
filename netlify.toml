@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NEXTAUTH_SECRET = "replace-with-your-secret"
+  NEXTAUTH_URL = "https://your-site.netlify.app"
+  NEXTAUTH_TRUST_HOST = "true"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
