@@ -14,6 +14,23 @@ const ARTICLE_CATS = [
   { key: "bidah", label: "Bid'ah" }, { key: "current", label: "Current Affairs" },
 ];
 
+// Hero images per category — figurative-free (no humans/animals), sourced from
+// Unsplash under the Unsplash License (free for commercial use, no attribution
+// required: https://unsplash.com/license). Sized/compressed via Unsplash's own
+// image params for performance. Update any entry to swap in a different photo —
+// no other code needs to change.
+const CATEGORY_HERO_IMAGE: Record<string, string> = {
+  fiqh: "https://images.unsplash.com/photo-1725710017711-eaabee5c0ac9?w=240&h=240&fit=crop&q=80&auto=format", // arabesque architectural pattern
+  akhlaq: "https://images.unsplash.com/photo-1725710017711-eaabee5c0ac9?w=240&h=240&fit=crop&q=80&auto=format", // arabesque architectural pattern
+  salah: "https://images.unsplash.com/photo-1761639935382-43452f278898?w=240&h=240&fit=crop&q=80&auto=format", // mosque dome calligraphy
+  current: "https://images.unsplash.com/photo-1761639935382-43452f278898?w=240&h=240&fit=crop&q=80&auto=format", // mosque dome calligraphy
+  zakah: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=240&h=240&fit=crop&q=80&auto=format", // Quran book flat-lay
+  bidah: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=240&h=240&fit=crop&q=80&auto=format", // Quran book flat-lay
+  aqidah: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=240&h=240&fit=crop&q=80&auto=format", // Quran book flat-lay
+  qurbani: "https://images.unsplash.com/20/dusty-sky.JPG?w=240&h=240&fit=crop&q=80&auto=format", // desert dusk landscape
+  sawm: "https://images.unsplash.com/20/dusty-sky.JPG?w=240&h=240&fit=crop&q=80&auto=format", // desert dusk landscape
+};
+
 function parseDate(s: string): number { if (!s || s === "—") return 0; const t = Date.parse(s); if (!isNaN(t)) return t; const c = s.replace(/(\d{1,2})(st|nd|rd|th)/g, "$1").trim(); const t2 = Date.parse(c); return isNaN(t2) ? 0 : t2; }
 
 export default function ArticleGrid({ initial, onOpenArticle }: { initial: Article[]; onOpenArticle: (a: Article) => void }) {
@@ -63,7 +80,7 @@ export default function ArticleGrid({ initial, onOpenArticle }: { initial: Artic
               >
                 <div className="star-clip-frame duotone-filter" style={{ height: 100, width: 100, overflow: "hidden", background: "var(--parch-dark)" }}>
                   <img
-                    src={`/images/articles/${normCat}.jpg`}
+                    src={CATEGORY_HERO_IMAGE[normCat] || "/images/branded_fallback.png"}
                     alt={`${a.catLabel} — ${a.title}`}
                     loading="lazy"
                     style={{ width: "100%", height: "100%", objectFit: "cover" }}
