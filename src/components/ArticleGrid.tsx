@@ -52,20 +52,31 @@ export default function ArticleGrid({ initial, onOpenArticle }: { initial: Artic
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 14 }} className="article-grid">
         {filtered.length === 0 && <p style={{ gridColumn: "1 / -1", textAlign: "center", color: "var(--muted-foreground)", padding: 32, fontFamily: "var(--font-sans-stack)", fontSize: ".9rem" }}>No articles match your search. Try a different keyword.</p>}
         {filtered.map(a => {
-          const isQurbani = getNormalizedCategory(a.catLabel) === "qurbani";
+          const normCat = getNormalizedCategory(a.catLabel);
+          const isQurbani = normCat === "qurbani";
           return (
             <div key={a.id} className="scard glow-on-hover clickable" style={{ cursor: "pointer", padding: 0 }} onClick={() => onOpenArticle(a)}>
-              {isQurbani && (
-                <div style={{ display: "flex", justifyContent: "center", padding: "16px 16px 0" }} className="article-card-img-wrap">
-                  <div className="star-clip-frame duotone-filter" style={{ height: 100, width: 100, overflow: "hidden", background: "var(--parch-dark)" }}>
-                    <img
-                      src="/images/sheep_tailless.png"
-                      alt="Sheep without tails"
-                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                    />
-                  </div>
+              <div
+                style={{ display: "flex", justifyContent: "center", padding: "16px 16px 0" }}
+                className="article-card-img-wrap"
+                data-slot={`article-${a.id}-hero`}
+              >
+                <div className="star-clip-frame duotone-filter" style={{ height: 100, width: 100, overflow: "hidden", background: "var(--parch-dark)" }}>
+                  <img
+                    src={`/images/articles/${normCat}.jpg`}
+                    alt={`${a.catLabel} — ${a.title}`}
+                    loading="lazy"
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    onError={(e) => {
+                      const img = e.currentTarget;
+                      if (img.dataset.fallbackApplied) return;
+                      img.dataset.fallbackApplied = "true";
+                      img.src = "/images/branded_fallback.png";
+                      img.alt = `${a.catLabel} — placeholder artwork pending`;
+                    }}
+                  />
                 </div>
-              )}
+              </div>
               <div className="sbody" style={{ padding: "16px 18px" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
