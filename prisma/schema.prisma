@@ -1,5 +1,5 @@
-// Prisma schema — Jamiatul Ulama Johannesburg mini-database
-// SQLite (file-based) for articles, fatwas, downloads, calendar, prayer times.
+// Prisma schema — Jamiatul Ulama Johannesburg
+// PostgreSQL (Neon) for articles, fatwas, downloads, calendar, prayer times.
 
 generator client {
   provider = "prisma-client-js"

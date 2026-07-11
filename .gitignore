@@ -33,6 +33,10 @@ yarn-error.log*
 # bun lockfile (causes conflicts with npm on Vercel)
 bun.lock
 
+# SQLite database (migrated to Neon PostgreSQL)
+db/custom.db
+db/custom.db-journal
+
 # env files (can opt-in for committing if needed)
 .env*
 

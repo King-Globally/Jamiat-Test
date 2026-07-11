@@ -7,6 +7,7 @@
   NEXTAUTH_SECRET = "replace-with-your-secret"
   NEXTAUTH_URL = "https://your-site.netlify.app"
   NEXTAUTH_TRUST_HOST = "true"
+  DATABASE_URL = "postgresql://neondb_owner:npg_J7e9pPCklBIK@ep-proud-breeze-abywm5rx-pooler.eu-west-2.aws.neon.tech/neondb?sslmode=require"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
